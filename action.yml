@@ -1,6 +1,6 @@
 name: ConeReplay Regression Report
 description: Replay recorded agent traces against a proposed change and post the divergence report as a PR comment.
-author: gitdhillonai
+author: persooninc
 branding:
   icon: git-branch
   color: purple

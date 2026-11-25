@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: gitdhillonai/conereplay-action@v1
+      - uses: persooninc/conereplay-action@v1
         with:
           traces: example/traces/*.json # file, directory, or glob
           modify: example/modify.json
