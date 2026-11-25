@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: gitdhillonai/conereplay-action@v1
+      - uses: persooninc/conereplay-action@v1
         with:
           traces: traces/            # a file, a directory, or a glob
           modify: changes/new-policy.json
@@ -54,11 +54,33 @@ The action creates a virtualenv with the runner's Python and installs `conerepla
 
 ## Outputs
 
-`report`, `outcome-change-rate` (percent), `comment-url`.
+| Output | Meaning |
+|---|---|
+| `report` | Path to the Markdown report. |
+| `outcome-change-rate` | Share of replayed traces whose final outcome changed, in percent. |
+| `comment-url` | URL of the PR comment, when one was posted. Empty when the comment was skipped. |
+
+Give the step an `id` to read an output in a later step:
+
+```yaml
+      - id: cr
+        uses: persooninc/conereplay-action@v1
+        with:
+          traces: traces/
+          modify: changes/new-policy.json
+          fail-on: never
+      - run: echo "Outcome change rate ${{ steps.cr.outputs.outcome-change-rate }}%"
+```
 
 ## Example
 
+See [example/README.md](example/README.md) for the fixtures and a copy-pasteable first run.
+
 `example/traces/` holds three sanitized refund-workflow JSON traces and `example/modify.json` changes the policy from 30 days to 5 days. `example/jsonl/refund-order-a.jsonl` is the same first trace as one JSON object per line, which is what `conereplay.Recorder` writes. `examples/workflow.yml` is the workflow above. This repo's `self-test` workflow runs the script tests, then runs the action on a file, the directory, the glob, and the JSONL trace. It also runs the directory on `ubuntu-latest`, and it expects `fail-on: outcome-change:5%` to fail on these fixtures because their outcome-change rate is 100%.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the test command and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
 ## Tests
 
@@ -81,3 +103,7 @@ bash scripts/install_gitleaks.sh && .tools/gitleaks detect --source . --redact -
 This repository is not listed on the GitHub Marketplace.
 
 ConeReplay is proprietary, patent-pending software. This action only installs the published package.
+
+## License
+
+License: not yet chosen by the owner for this action repository. A `LICENSE` file is pending that choice. The ConeReplay package it installs is proprietary; see the `LICENSE` in the conereplay source repository.

@@ -12,8 +12,8 @@ evidence.
 ## What counts as acceptance
 
 - [ ] A URL to a **successful** Actions run in a repository other than
-      `gitdhillonai/conereplay-action`, where that repo consumes
-      `gitdhillonai/conereplay-action@v1`.
+      `persooninc/conereplay-action`, where that repo consumes
+      `persooninc/conereplay-action@v1`.
 
 ## Pilot workflow the customer adds
 
@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Replay traces
-        uses: gitdhillonai/conereplay-action@v1
+        uses: persooninc/conereplay-action@v1
         with:
           traces: path/to/their/traces       # customer-owned
           modify: path/to/their/modify.json   # customer-owned
@@ -69,6 +69,6 @@ artifact. Site issue #33's "used in a pilot customer's CI" line can then cite it
 ## Verification checklist
 
 - [ ] Run URL is in a repo whose name is not `conereplay-action`.
-- [ ] The run used `gitdhillonai/conereplay-action@v1` (or a pinned SHA).
+- [ ] The run used `persooninc/conereplay-action@v1` (or a pinned SHA).
 - [ ] The run concluded (success, or an intended threshold failure).
 - [ ] No customer traces were committed into this repo.

@@ -1,6 +1,10 @@
 # Feature complete
 
-Observed on 2026-10-06. Local suite command, from a checkout of `05dd3620eb559754cb0e5eb07606c4e8364e779d`:
+Observed on 2026-10-06.
+
+Org move: the current repository is `persooninc/conereplay-action`. The `github.com/gitdhillonai/conereplay-action` URLs in this file are historical evidence from before the move and are kept as recorded. New consumers use `persooninc/conereplay-action@v1`.
+
+Local suite command, from a checkout of `05dd3620eb559754cb0e5eb07606c4e8364e779d`:
 
 ```bash
 /opt/homebrew/bin/python3.11 -m venv /tmp/cr-venv311

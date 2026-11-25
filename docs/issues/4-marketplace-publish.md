@@ -10,7 +10,7 @@ to publish and the exact one-line code change to make afterward.
 
 ## Preconditions (verify before publishing)
 
-- [ ] The action is public and consumable as `gitdhillonai/conereplay-action@v1`
+- [ ] The action is public and consumable as `persooninc/conereplay-action@v1`
       (tag `v1` currently points at `41cdb55`).
 - [ ] `action.yml` has `name`, `description`, and `branding` (icon + color) set —
       Marketplace requires all three. Verified current values on `main`:
@@ -31,7 +31,7 @@ would be added as e.g. `branding:\n  icon: git-branch\n  color: purple`.)
 
 ## Owner publishing steps (GitHub web UI — owner account only)
 
-1. Sign in as the owner of `gitdhillonai/conereplay-action`.
+1. Sign in as the owner of `persooninc/conereplay-action`.
 2. Go to the repository → **Releases** → open the release tagged `v1`
    (or create a release from the `v1` tag).
 3. On the release page, check **"Publish this Action to the GitHub Marketplace"**.
