@@ -307,5 +307,28 @@ else
   cat "$state/log" >&2
 fi
 
+# --- missing jq: clear message, defined exit 1, no API call ---
+state="$workdir/nojq"
+new_mock "$state"
+printf '# report\n' > "$state/report.md"
+mkdir -p "$state/nojq-bin"
+ln -s "$state/bin/curl" "$state/nojq-bin/curl"
+set +e
+GH_MOCK_STATE="$state" \
+  GH_TOKEN="fake-token" \
+  PATH="$state/nojq-bin" \
+  CR_REPORT="$state/report.md" CR_RATE="10" CR_PR="7" CR_REPO="example/repo" \
+  GITHUB_OUTPUT="$state/out" GITHUB_SHA="abcdef1234567890" \
+  GITHUB_SERVER_URL="https://github.com" GITHUB_REPOSITORY="example/repo" GITHUB_RUN_ID="99" \
+  /bin/bash "$COMMENT" >"$state/log" 2>&1
+rc=$?
+set -e
+if [ "$rc" -eq 1 ] && grep -q 'jq is required to post the PR comment' "$state/log" && [ ! -s "$state/calls.log" ]; then
+  ok "missing jq exits 1 with a clear message and makes no API call"
+else
+  bad "missing jq rc=$rc"
+  cat "$state/log" >&2
+fi
+
 echo "comment: ${pass} passed, ${fail} failed"
 [ "$fail" -eq 0 ]
