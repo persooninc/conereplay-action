@@ -1,0 +1,4 @@
+self-hosted-runner:
+  # Custom self-hosted runner label for this repo's CI. See CONTRIBUTING.md.
+  labels:
+    - dev-home-01

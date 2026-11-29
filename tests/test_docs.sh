@@ -34,9 +34,10 @@ check "SECURITY.md has a contact and no placeholder" security
 
 outputs() {
   local name
-  for name in $(awk '/^outputs:/{f=1;next} f&&/^[a-z]/{f=0} f&&/^  [a-z-]+:/{gsub(/[: ]/,"");print}' action.yml); do
+  while IFS= read -r name; do
+    [ -n "$name" ] || continue
     grep -q "\`$name\`" README.md || { echo "README missing output $name" >&2; return 1; }
-  done
+  done < <(awk '/^outputs:/{f=1;next} f&&/^[a-z]/{f=0} f&&/^  [a-z-]+:/{gsub(/[: ]/,"");print}' action.yml)
 }
 check "README names every action output" outputs
 

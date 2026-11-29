@@ -92,7 +92,7 @@ PATH=".venv/bin:$PATH" bash tests/run_all.sh
 
 Needs `bash` and `jq`. The tests call the published `conereplay` 0.1.2 package and a local stub for the shell scripts.
 
-The `self-test` workflow also runs three gates. A finding fails the workflow. `actionlint` checks `.github/workflows`. `shellcheck` checks `scripts/*.sh` and `tests/*.sh`. `gitleaks` scans the checkout and redacts any secret it prints.
+The `self-test` workflow runs on the self-hosted `[self-hosted, dev-home-01]` runner group (declared for actionlint in `.github/actionlint.yaml`). It also runs three gates. A finding fails the workflow. `actionlint` checks `.github/workflows`. `shellcheck` checks `scripts/*.sh` and `tests/*.sh`. `gitleaks` scans the checkout and redacts any secret it prints.
 
 ```bash
 bash scripts/install_actionlint.sh && .tools/actionlint
